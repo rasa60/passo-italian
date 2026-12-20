@@ -162,12 +162,12 @@ views.today = () => {
   const a1 = levelProgress('A1');
   app.innerHTML = `
   <section class="band">
-    <p>${greet}! Today's reviews</p>
-    <div class="row" style="align-items:flex-end;gap:18px">
+    <p>${greet} · today's reviews</p>
+    <div class="row" style="align-items:flex-end;gap:20px">
       <div class="big">${due + nl}</div>
-      <p style="padding-bottom:10px">${due} due · ${nl} new<br>${streak()} day streak</p>
+      <p style="padding-bottom:8px">${due} due · ${nl} new<br>${streak()} day streak</p>
     </div>
-    <div class="row" style="margin-top:14px">
+    <div class="row" style="margin-top:16px">
       <a class="btn" href="#review">${due + nl ? 'Start review' : 'Nothing due, practise anyway'}</a>
       <a class="btn ghost" href="#unit-${u.id}">Lesson ${idx}</a>
     </div>
@@ -177,7 +177,7 @@ views.today = () => {
   <div class="grid">
     <a class="card" href="#unit-${u.id}" style="color:inherit;text-decoration:none">
       <span class="tag sun">Next lesson · ${u.level} unit ${idx}</span>
-      <h3 style="margin-top:10px">${esc(u.title)}</h3>
+      <h3 style="margin-top:12px">${esc(u.title)}</h3>
       <p class="muted small">${esc(u.can)}</p>
       <div class="bar"><i style="width:${us.pSeen * 100}%"></i></div>
       <p class="small muted">${us.seen} of ${us.total} cards started${S.opened[u.id] ? '' : ' · open the lesson to unlock its cards'}</p>
@@ -185,13 +185,13 @@ views.today = () => {
     <div class="card">
       <h3>Study time today</h3>
       <div class="stat">${mins}<span class="small muted"> / ${S.settings.goal} min</span></div>
-      <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100, mins / S.settings.goal * 100)}%"></i></div>
-      <p class="small muted">Counted automatically while you use the app.</p>
+      <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, mins / S.settings.goal * 100)}%"></i></div>
+      <p class="small muted">Counted automatically while you use the app</p>
     </div>
     <div class="card">
       <h3>Passive listening and watching</h3>
       <div class="stat">${L.passive}<span class="small muted"> min today</span></div>
-      <div class="row" style="margin-top:10px">${[15, 30, 60].map(m => `<button class="btn sm ghost" data-p="${m}">+${m} min</button>`).join('')}</div>
+      <div class="row" style="margin-top:12px">${[15, 30, 60].map(m => `<button class="btn sm ghost" data-p="${m}">+${m} min</button>`).join('')}</div>
       <p class="small muted">Log podcasts, videos and series in Italian. Ideas under More.</p>
     </div>
   </div>`;
@@ -222,7 +222,7 @@ views.unit = h => {
     <p>${u.level} · Unit ${idx} of ${UNITS.length}</p>
     <h1>${esc(u.title)}</h1>
     <p>${esc(u.can)}</p>
-    <div class="row" style="margin-top:14px">
+    <div class="row" style="margin-top:16px">
       ${S.opened[u.id] ? `<a class="btn" href="#review">Review cards</a>` : `<button class="btn" id="open">Add ${st.total} cards to my reviews</button>`}
       <span>${st.seen}/${st.total} started · ${st.mastered} mastered</span>
     </div>
@@ -308,7 +308,7 @@ function nextCard() {
   if (!cur) {
     const soon = CAT.filter(c => S.cards[c.id] && S.cards[c.id].due < now + 20 * 6e4 && S.cards[c.id].due > now).length;
     const more = newCards(999).length, unopened = UNITS.find(u => !S.opened[u.id]);
-    app.innerHTML = `<div class="review"><div class="flash"><div class="q">Finito!</div>
+    app.innerHTML = `<div class="review"><div class="flash"><div class="q">Finito</div>
       <p class="muted">${soon ? `${soon} card${soon > 1 ? 's' : ''} you missed will come back in a few minutes.` : 'No more cards due right now.'}</p>
       <div class="row" style="justify-content:center">
         ${soon ? '<button class="btn" id="again">Check again</button>' : ''}
@@ -331,10 +331,10 @@ function renderCard() {
     : `<div class="a">${esc(c.it)}</div>${c.t === 'listen' ? `<div class="muted">${esc(c.en)}</div>` : ''}<div id="tyres"></div><button class="icon" id="pl2" aria-label="Play">${PLAY}</button>`;
   const pv = FSRS.preview(st, Date.now(), S.settings.retention);
   app.innerHTML = `<div class="review">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="kind">${isNew ? 'NEW · ' : ''}${labels[c.t]}</span><span class="muted small">${left} left</span></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="kind">${isNew ? '<b>New</b> · ' : ''}${labels[c.t]}</span><span class="muted small">${left} left</span></div>
     <div class="flash">${front}<div id="back" hidden style="display:contents"></div></div>
     <div id="act"><button class="btn blue" id="show" style="width:100%;margin-top:16px">Show answer</button></div>
-    <p class="small muted" style="margin-top:14px">${UNITS.find(u => u.id === c.u)?.title || 'My cards'} · Keys: Space shows, 1 to 4 rate</p></div>`;
+    <p class="small muted" style="margin-top:16px">${esc(UNITS.find(u => u.id === c.u)?.title || 'My cards')} · <kbd>Space</kbd> shows, <kbd>1</kbd> to <kbd>4</kbd> rate</p></div>`;
   const pl = $('#pl'); if (pl) pl.onclick = () => say(c.it);
   const sl = $('#slow'); if (sl) sl.onclick = () => say(c.it, 0.65);
   if (c.t === 'listen') say(c.it);
@@ -459,17 +459,17 @@ views.more = () => {
     <label for="voice">Italian voice</label><select id="voice"><option value="">Default</option>${voices.map(v => `<option ${v.name === s.voice ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
     <p class="small muted">${voices.length ? voices.length + ' Italian voices found on this device.' : 'No Italian voice found yet. On Android install Italian in Google text-to-speech; on iPhone add it under Settings, Accessibility, Spoken Content, Voices.'}</p>
     <label for="rate">Speed: <span id="rv">${s.rate}</span></label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${s.rate}" style="width:100%">
-    <button class="btn sm blue" id="test" style="margin-top:10px">${PLAY} Test: Buongiorno, come stai?</button>
+    <button class="btn sm blue" id="test" style="margin-top:12px">${PLAY} Test: Buongiorno, come stai?</button>
   </div>
   <div class="card"><h3>Backup</h3>
     <p class="small muted">Progress lives only in this browser. Copy a backup now and then, and paste it to restore or move to another device.</p>
     <div class="row"><button class="btn sm" id="exp">Copy backup</button><button class="btn sm ghost" id="dl">Download file</button></div>
     <label for="imp">Restore from backup</label><textarea id="imp" placeholder="Paste backup text here"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn sm ghost" id="doimp">Restore</button><button class="btn sm ghost" id="reset" style="color:var(--tom)">Reset all progress</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm ghost" id="doimp">Restore</button><button class="btn sm ghost" id="reset" style="color:var(--tom2)">Reset all progress</button></div>
   </div>
   <div class="card"><h3>Install on your phone</h3>
     <p class="small">Android (Chrome): menu, then <b>Install app</b> or <b>Add to Home screen</b>. iPhone (Safari): Share, then <b>Add to Home Screen</b>. After the first visit it works offline.</p>
-    <h3 style="margin-top:14px">Coming later</h3><p class="small muted">AI conversation partner and pronunciation feedback on your recordings. A2 to B2 content packs.</p></div>
+    <h3 style="margin-top:16px">Coming later</h3><p class="small muted">AI conversation partner and pronunciation feedback on your recordings. A2 to B2 content packs.</p></div>
   </div>
   <h2>Free passive input</h2>
   <p class="small muted">Suggestions for listening and watching. Log the minutes on the Today screen.</p>
